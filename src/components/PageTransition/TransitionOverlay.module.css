@@ -1,0 +1,28 @@
+.loadingBar {
+  position: fixed;
+
+  z-index: 10;
+
+  top: 0;
+  right: auto;
+
+  width: 4px;
+
+  pointer-events: none;
+
+  transform-origin: center center;
+
+  transform: scaleY(1);
+
+  transition: transform 0.6s ease;
+}
+
+
+.visible {
+  transform: scaleY(var(--scale));
+}
+
+
+.hidden {
+  transform: scaleY(1);
+}
