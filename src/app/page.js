@@ -6,7 +6,7 @@ export default function Home() {
       <section className={`${styles.section} ${styles.visible}`}>
         <header className={styles.header}>
           <div className={styles.title}>
-            <h2>Animated Page Transition #2</h2>
+            <h2>Intro - Home</h2>
             <span>Some text here</span>
           </div>
 

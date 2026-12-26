@@ -1,0 +1,621 @@
+.cart {
+  position: relative;
+}
+
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.cartOverlay {
+  position: fixed;
+
+  z-index: 1;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+
+.cartOpen .cartOverlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* =========================================================
+   CART CONTENT
+   ========================================================= */
+
+.cartContent {
+  position: fixed;
+
+  z-index: 2;
+
+  bottom: 20px;
+  right: 5%;
+
+  width: 90%;
+  max-width: 440px;
+
+  height: 400px;
+  max-height: 90%;
+
+  pointer-events: none;
+
+  transform: translateY(150px) translateZ(0);
+
+  transition: transform 0.2s;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+}
+
+
+/*
+  Once there is at least one item, the cart
+  moves smoothly into position.
+*/
+
+.cartVisible .cartContent {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   CART LAYOUT
+   ========================================================= */
+
+.cartLayout {
+  position: absolute;
+
+  bottom: 0;
+  right: 0;
+
+  z-index: 2;
+
+  width: 72px;
+  height: 72px;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+
+  background: white;
+
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.17);
+
+  pointer-events: auto;
+
+  display: flex;
+
+  flex-direction: column;
+
+  transition:
+    height 0.4s 0.1s,
+    width 0.4s 0.1s,
+    box-shadow 0.3s;
+
+  transition-timing-function:
+    cubic-bezier(.67, .17, .32, .95);
+}
+
+
+/*
+  Expanded state
+*/
+
+.cartOpen .cartLayout {
+  height: 100%;
+  width: 100%;
+
+  transition-delay: 0s;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.cartHeader {
+  position: relative;
+
+  z-index: 1;
+
+  flex-shrink: 0;
+
+  height: 40px;
+
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+
+  background: white;
+
+  border-bottom: 1px solid #eee;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.2s 0s;
+}
+
+.cartOpen .cartHeader {
+  opacity: 1;
+
+  transition-delay: 0.2s;
+}
+
+.cartHeader h2 {
+  margin: 0;
+
+  text-transform: uppercase;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+.cartBody {
+  flex-grow: 1;
+
+  padding: 20px;
+
+  overflow: auto;
+
+  -webkit-overflow-scrolling: touch;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.2s;
+}
+
+.cartOpen .cartBody {
+  opacity: 1;
+
+  transition-delay: 0s;
+}
+
+.cartBody ul {
+  position: relative;
+
+  margin: 0;
+
+  padding: 0 0 90px;
+
+  list-style: none;
+}
+
+
+/* =========================================================
+   CART PRODUCTS
+   ========================================================= */
+
+.cartProduct {
+  position: relative;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #eee;
+
+  opacity: 0;
+
+  transform: translateX(80px);
+
+  transition:
+    transform 0s 0.2s,
+    opacity 0s 0.2s;
+}
+
+
+/*
+  Products slide in when cart opens.
+*/
+
+.cartOpen .cartProduct {
+  opacity: 1;
+
+  transform: translateX(0);
+
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+
+/* =========================================================
+   PRODUCT DETAILS
+   ========================================================= */
+
+.productDetails {
+  flex-grow: 1;
+
+  padding-right: 20px;
+}
+
+.productDetails h3 {
+  margin: 0;
+
+  color: #2c3e50;
+
+  font-size: 16px;
+
+  font-weight: 700;
+}
+
+.productQuantity {
+  margin: 6px 0 0;
+
+  color: #87939c;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   PRODUCT PRICE
+   ========================================================= */
+
+.productPrice {
+  flex-shrink: 0;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: #2c3e50;
+
+  text-align: right;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.cartFooter {
+  position: absolute;
+
+  bottom: 0;
+
+  width: 100%;
+
+  height: 72px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  box-sizing: border-box;
+
+  background: #2980b9;
+
+  color: white;
+
+  border-radius:
+    0 0 12px 12px;
+
+  box-shadow:
+    0 -2px 20px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+
+  transition:
+    opacity 0.2s;
+}
+
+.cartOpen .cartFooter {
+  opacity: 1;
+
+  transition-delay: 0.3s;
+}
+
+.cartTotal {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 18px;
+
+  transform: translateX(50px);
+  opacity: 0;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
+
+  transition-delay: 0s;
+}
+
+.cartOpen .cartTotal {
+  transform: translateX(0);
+  opacity: 1;
+
+  transition-delay: 0.45s;
+}
+
+.cartTotal span {
+  text-transform: uppercase;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.1em;
+}
+
+.cartTotal strong {
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   CART TRIGGER
+   ========================================================= */
+
+.cartTrigger {
+  position: fixed;
+
+  z-index: 4;
+
+  right: 5%;
+  bottom: 20px;
+
+  width: 72px;
+  height: 72px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background: white;
+
+  color: #2980b9;
+
+  cursor: pointer;
+
+  overflow: visible;
+
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.17);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(150px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+
+/*
+  First product added.
+
+  Smoothly moves the button into place.
+*/
+
+.cartVisible .cartTrigger {
+  opacity: 1;
+
+  visibility: visible;
+
+  pointer-events: auto;
+
+  animation:
+    cartTriggerEnter 0.4s cubic-bezier(.67, .17, .32, .95) forwards;
+}
+
+
+/*
+  When open, keep the trigger exactly
+  where it should be.
+*/
+
+.cartOpen .cartTrigger {
+  animation: none;
+
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   TRIGGER ICONS
+   ========================================================= */
+
+.cartIcon,
+.closeIcon {
+  position: absolute;
+
+  width: 26px;
+  height: 26px;
+
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.cartIcon {
+  opacity: 1;
+
+  transform: rotate(0);
+}
+
+.closeIcon {
+  opacity: 0;
+
+  transform: rotate(90deg);
+}
+
+.cartOpen .cartIcon {
+  opacity: 0;
+
+  transform: rotate(-90deg);
+}
+
+.cartOpen .closeIcon {
+  opacity: 1;
+
+  transform: rotate(0);
+}
+
+
+/* =========================================================
+   QUANTITY BADGE
+   ========================================================= */
+
+.cartCount {
+  position: absolute;
+
+  top: -10px;
+  right: -10px;
+
+  width: 28px;
+  height: 28px;
+
+  display: block;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background: #e74c3c;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  line-height: 28px;
+
+  text-align: center;
+}
+
+.countOld,
+.countNew {
+  position: absolute;
+
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+}
+
+.countOld {
+  top: 0;
+}
+
+.countNew {
+  top: 0;
+}
+
+
+/* =========================================================
+   QUANTITY ANIMATION
+   ========================================================= */
+
+.cartCountUpdate .countOld {
+  animation:
+    countLeave 0.15s ease-out forwards;
+}
+
+.cartCountUpdate .countNew {
+  animation:
+    countEnter 0.15s ease-out forwards;
+}
+
+@keyframes countEnter {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes countLeave {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   CART ENTRANCE
+   ========================================================= */
+
+@keyframes cartTriggerEnter {
+  0% {
+    transform: translateY(150px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 1024px) {
+  .cartContent {
+    bottom: 40px;
+  }
+
+  .cartTrigger {
+    bottom: 40px;
+  }
+}
